@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Application History</h2>
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-hover table-bordered align-middle text-center">
+        <thead class="table-secondary text-dark">
+            <tr>
+                <th>App ID</th>
+                <th>Company</th>
+                <th>Job Title</th>
+                <th>Applied On</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td class="fw-bold">{{ app.drive.company.company_name }}</td>
+                <td>{{ app.drive.job_title }}</td>
+                <td>{{ app.application_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if app.status == 'Applied' %}
+                        <span class="badge bg-primary">Applied</span>
+                    {% elif app.status == 'Shortlisted' %}
+                        <span class="badge bg-info text-dark">Shortlisted</span>
+                    {% elif app.status == 'Selected' %}
+                        <span class="badge bg-success">Selected</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ app.status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted p-4">
+                    You haven't applied to any drives yet.<br>
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-sm btn-outline-warning mt-2">Browse Drives</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

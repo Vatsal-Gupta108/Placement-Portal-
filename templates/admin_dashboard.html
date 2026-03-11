@@ -1,0 +1,105 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Overview Section -->
+    <h2 class="text-warning fw-bold mb-4">Admin Dashboard</h2>
+
+    <div class="row g-4">
+        <!-- Total Students -->
+        <div class="col-md-3">
+            <a href="{{ url_for('admin_students') }}" class="text-decoration-none">
+                <div class="card bg-dark text-center h-100" style="border: 2px solid transparent; border-radius: 8px;">
+                    <div class="card-body d-flex flex-column justify-content-center py-4 text-warning">
+                        <h1 class="fw-bold mb-2">{{ total_students }}</h1>
+                        <p class="mb-0 small">Total Students</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Total Companies -->
+        <div class="col-md-3">
+            <a href="{{ url_for('admin_companies') }}" class="text-decoration-none">
+                <div class="card bg-dark text-center h-100" style="border: 2px solid transparent; border-radius: 8px;">
+                    <div class="card-body d-flex flex-column justify-content-center py-4 text-warning">
+                        <h1 class="fw-bold mb-2">{{ total_companies }}</h1>
+                        <p class="mb-0 small">Total Companies</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Total Drives -->
+        <div class="col-md-3">
+            <a href="{{ url_for('admin_drives') }}" class="text-decoration-none">
+                <div class="card bg-dark text-center h-100" style="border: 2px solid transparent; border-radius: 8px;">
+                    <div class="card-body d-flex flex-column justify-content-center py-4 text-warning">
+                        <h1 class="fw-bold mb-2">{{ total_drives }}</h1>
+                        <p class="mb-0 small">Total Drives</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Total Applications -->
+        <div class="col-md-3">
+            <a href="{{ url_for('admin_applications') }}" class="text-decoration-none">
+                <div class="card bg-dark text-center h-100" style="border: 2px solid transparent; border-radius: 8px;">
+                    <div class="card-body d-flex flex-column justify-content-center py-4 text-warning">
+                        <h1 class="fw-bold mb-2">{{ total_applications }}</h1>
+                        <p class="mb-0 small">Total Applications</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <hr class="border border-secondary opacity-50 my-5">
+
+    <!-- Pending Approvals Section -->
+    <h3 class="text-warning fw-bold mb-4">Pending Approvals</h3>
+
+    <div class="row g-4">
+        <!-- Pending Companies -->
+        <div class="col-md-6">
+            <div class="card bg-dark text-center h-100" style="border: 2px solid transparent; border-radius: 8px;">
+                <div class="card-body py-4">
+                    <h1 class="text-warning fw-bold mb-2">{{ pending_companies }}</h1>
+                    <p class="text-warning small mb-4">Pending Companies</p>
+                    <a href="{{ url_for('admin_companies') }}" class="btn w-100 fw-bold" style="background-color: #ffc107; color: #111; border-radius: 4px;">
+                        Manage Companies
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Drives -->
+        <div class="col-md-6">
+            <div class="card bg-dark text-center h-100" style="border: 2px solid transparent; border-radius: 8px;">
+                <div class="card-body py-4">
+                    <h1 class="text-warning fw-bold mb-2">{{ pending_drives }}</h1>
+                    <p class="text-warning small mb-4">Pending Drives</p>
+                    <a href="{{ url_for('admin_drives') }}" class="btn w-100 fw-bold" style="background-color: #ffc107; color: #111; border-radius: 4px;">
+                        Manage Drives
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+.bg-dark {
+    background-color: #212529 !important;
+}
+.text-warning {
+    color: #ffc107 !important;
+}
+</style>
+{% endblock %}

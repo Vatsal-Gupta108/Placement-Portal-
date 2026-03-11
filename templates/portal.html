@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="portal-box">
+    <h2>Choose Your Action</h2>
+
+    <div class="portal-buttons">
+        <a href="{{ url_for('student_register') }}" class="portal-btn">
+            Student Register
+        </a>
+
+        <a href="{{ url_for('student_login') }}" class="portal-btn">
+            Student Login
+        </a>
+    </div>
+</div>
+
+<style>
+.portal-box {
+    text-align: center;
+    padding: 80px;
+    border: 3px solid gold;
+    margin: 100px;
+}
+
+.portal-btn {
+    display: inline-block;
+    margin: 20px;
+    padding: 15px 40px;
+    border: 2px solid gold;
+    color: gold;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.portal-btn:hover {
+    background: gold;
+    color: black;
+}
+</style>
+{% endblock %}

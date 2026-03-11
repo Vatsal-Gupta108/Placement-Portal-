@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Student Login{% endblock %}
+
+{% block content %}
+
+<div style="width:400px; margin:60px auto;">
+
+    <h2 class="text-center">Student Login</h2>
+
+    <form method="POST">
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required class="form-control"><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required class="form-control"><br>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

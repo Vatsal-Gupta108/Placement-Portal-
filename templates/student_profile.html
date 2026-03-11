@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}My Profile - Student{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>My Profile</h2>
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+        </div>
+        
+        <div class="card bg-dark text-white border-gold mb-4">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-control" value="{{ student.name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address (Cannot change)</label>
+                            <input type="email" class="form-control" value="{{ student.email }}" disabled>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Number</label>
+                            <input type="text" name="contact" class="form-control" value="{{ student.contact or '' }}" placeholder="Enter 10-digit number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Update Password (Leave blank to keep current)</label>
+                            <input type="password" name="password" class="form-control" placeholder="New Password">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4 p-3 border border-secondary rounded">
+                        <label class="form-label d-block text-warning fw-bold">Resume Upload</label>
+                        {% if student.resume_filename %}
+                            <div class="mb-2">
+                                <span class="text-success"><i class="bi bi-check-circle-fill"></i> Current Resume: </span>
+                                <a href="{{ url_for('static', filename='resumes/' ~ student.resume_filename) }}" target="_blank" class="text-info">{{ student.resume_filename }}</a>
+                            </div>
+                        {% else %}
+                            <div class="mb-2 text-danger">No resume uploaded yet. Companies require a resume!</div>
+                        {% endif %}
+                        <input type="file" name="resume" class="form-control bg-dark text-white" accept=".pdf,.doc,.docx">
+                        <div class="form-text text-muted mt-1">Allowed formats: PDF, DOC, DOCX (Max size: 5MB)</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gold w-100">Save Profile Updates</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+.border-gold { border-color: #c8a64d !important; }
+</style>
+{% endblock %}

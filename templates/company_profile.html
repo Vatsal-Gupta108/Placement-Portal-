@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Company Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Company Profile</h2>
+            <a href="{{ url_for('company_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+        </div>
+        
+        <div class="card bg-dark border-secondary">
+            <div class="card-body p-4">
+                <form method="POST">
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-warning">Company Name</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" value="{{ company.company_name }}" disabled>
+                        <div class="form-text text-muted">Company name cannot be changed. Contact admin for changes.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-warning">Email Address</label>
+                        <input type="email" class="form-control bg-dark text-white border-secondary" value="{{ company.email }}" disabled>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-warning">HR Contact Name</label>
+                        <input type="text" name="hr_contact" class="form-control" value="{{ company.hr_contact or '' }}" placeholder="John Doe">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-warning">Company Website</label>
+                        <input type="url" name="website" class="form-control" value="{{ company.website or '' }}" placeholder="https://www.company.com">
+                    </div>
+
+                    <hr class="border-secondary mb-4">
+                    <h5 class="text-warning mb-3">Change Password</h5>
+
+                    <div class="mb-4">
+                        <label class="form-label text-warning">New Password (optional)</label>
+                        <input type="password" name="password" class="form-control" placeholder="Leave blank to keep current password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gold w-100 fw-bold">Update Profile Details</button>
+                    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block title %}Company Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Company Dashboard</h2>
+    <div>
+        <a href="{{ url_for('create_drive') }}" class="btn btn-gold">Create New Drive</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger ms-2">Logout</a>
+    </div>
+</div>
+
+<h4 class="mb-3">Your Placement Drives</h4>
+
+<div class="row">
+    {% for drive in drives %}
+    <div class="col-md-6 mb-4">
+        <div class="card bg-dark text-white border-warning h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title text-warning mb-0">{{ drive.job_title }}</h5>
+                    <div>
+                        {% if drive.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark">Pending Approval</span>
+                        {% elif drive.status == 'Approved' %}
+                            <span class="badge bg-success">Active</span>
+                        {% elif drive.status == 'Closed' %}
+                            <span class="badge bg-secondary">Closed</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ drive.status }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <p class="card-text mb-2">
+                    <strong>Salary:</strong> {{ drive.salary }} <br>
+                    <strong>Deadline:</strong> {{ drive.deadline.strftime('%Y-%m-%d') if drive.deadline else 'Not set' }} <br>
+                    <strong>Total Applications:</strong> 
+                    <span class="badge bg-info text-dark rounded-pill">{{ drive.applications|length }}</span>
+                </p>
+                <p class="card-text text-muted small flex-grow-1">
+                    {{ drive.job_description[:100] }}{% if drive.job_description|length > 100 %}...{% endif %}
+                </p>
+                
+                <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top border-secondary">
+                    {% if drive.status != 'Closed' %}
+                        <a href="{{ url_for('edit_drive', drive_id=drive.id) }}" class="btn btn-sm btn-outline-warning">Edit Details</a>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('company_drive_applications', drive_id=drive.id) }}" class="btn btn-sm btn-gold flex-grow-1">View Applications</a>
+                    
+                    {% if drive.status == 'Approved' %}
+                        <form action="{{ url_for('close_drive', drive_id=drive.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to close this drive? No new applications will be accepted.');">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Close Drive</button>
+                        </form>
+                    {% elif drive.status == 'Closed' %}
+                        <form action="{{ url_for('reopen_drive', drive_id=drive.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to reopen this drive? Students will be able to apply again.');">
+                            <button type="submit" class="btn btn-sm btn-outline-success">Reopen Drive</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted">
+        <p>You haven't created any placement drives yet.</p>
+        <a href="{{ url_for('create_drive') }}" class="btn btn-outline-warning mt-2">Create First Drive</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

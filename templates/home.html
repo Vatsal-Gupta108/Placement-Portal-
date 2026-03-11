@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - Batman Placements{% endblock %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h1 style="font-size:80px; letter-spacing:5px;">
+        <span style="color:white;">BATMAN</span>
+        <span style="color:#c8a64d;">PLACEMENTS</span>
+    </h1>
+
+    <p style="letter-spacing:3px; color:#aaa;">
+        ELITE CAREER PLATFORM
+    </p>
+
+    <br><br>
+
+    
+    <a href="{{ url_for('portal') }}" class="enter-btn">ENTER PORTAL</a>
+
+</div>
+<style>
+
+
+.enter-btn{
+  display: inline-block;
+    margin: 20px;
+    padding: 15px 40px;
+    border: 2px solid gold;
+    color: gold;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+.enter-btn:hover {
+    background: gold;
+    color: black;
+}
+</style>
+{% endblock %}

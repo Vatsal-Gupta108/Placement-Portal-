@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}All Applications - Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>All Applications History</h2>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-hover table-bordered align-middle text-center">
+        <thead class="table-secondary text-dark">
+            <tr>
+                <th>App ID</th>
+                <th>Student Details</th>
+                <th>Drive Details</th>
+                <th>Company</th>
+                <th>Application Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td>
+                    <strong>{{ app.student.name }}</strong><br>
+                    <small class="text-muted">{{ app.student.email }}</small>
+                </td>
+                <td>
+                    <strong>{{ app.drive.job_title }}</strong><br>
+                    <small class="text-muted">Deadline: {{ app.drive.deadline.strftime('%Y-%m-%d') }}</small>
+                </td>
+                <td>{{ app.drive.company.company_name }}</td>
+                <td>{{ app.application_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if app.status == 'Applied' %}
+                        <span class="badge bg-primary">Applied</span>
+                    {% elif app.status == 'Shortlisted' %}
+                        <span class="badge bg-info text-dark">Shortlisted</span>
+                    {% elif app.status == 'Selected' %}
+                        <span class="badge bg-success">Selected</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ app.status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No applications found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

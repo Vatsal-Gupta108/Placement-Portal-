@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Student Dashboard</h2>
+</div>
+
+<h4 class="mb-3">Available Placement Drives</h4>
+<p class="text-muted mb-4">These are drives you are eligible for and have not applied to yet.</p>
+
+<div class="row">
+    {% for drive in drives %}
+    <div class="col-md-6 mb-4">
+        <div class="card bg-dark text-white border-gold h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title text-warning mb-0">{{ drive.job_title }}</h5>
+                    <span class="badge bg-secondary">{{ drive.company.company_name }}</span>
+                </div>
+                
+                <div class="mb-3">
+                    <p class="mb-1"><strong>Salary:</strong> {{ drive.salary or 'Confidential' }}</p>
+                    <p class="mb-1"><strong>Deadline:</strong> <span class="text-danger">{{ drive.deadline.strftime('%Y-%m-%d') if drive.deadline else 'Not set' }}</span></p>
+                    <p class="mb-1"><strong>Eligibility:</strong> {{ drive.eligibility or 'Any' }}</p>
+                </div>
+                
+                <div class="border border-secondary p-3 rounded mb-3 bg-dark text-light small flex-grow-1" style="min-height: 80px;">
+                    {{ drive.job_description[:150] }}{% if drive.job_description|length > 150 %}...{% endif %}
+                </div>
+                
+                <form action="{{ url_for('apply_drive', drive_id=drive.id) }}" method="GET" class="mt-auto" onsubmit="return confirm('Confirm application for {{ drive.job_title }} at {{ drive.company.company_name }}? Make sure your profile and resume are updated.');">
+                    <button type="submit" class="btn btn-gold w-100">Apply Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center text-muted border border-secondary rounded p-5">
+        <h5 class="mb-0">No New Drives Available</h5>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+.border-gold { border-color: #c8a64d !important; }
+</style>
+{% endblock %}
