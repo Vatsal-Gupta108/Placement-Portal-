@@ -6,9 +6,9 @@ from datetime import datetime
 db = SQLAlchemy()
 
 
-# =========================
+
 # ADMIN MODEL
-# =========================
+
 class Admin(UserMixin, db.Model):
     __tablename__ = "admins"
 
@@ -17,9 +17,9 @@ class Admin(UserMixin, db.Model):
     password = db.Column(db.String(200), nullable=False)
 
 
-# =========================
+
 # STUDENT MODEL
-# =========================
+
 class Student(UserMixin, db.Model):
     __tablename__ = "students"
 
@@ -35,9 +35,9 @@ class Student(UserMixin, db.Model):
     applications = db.relationship("Application", backref="student", cascade="all, delete-orphan")
 
 
-# =========================
+
 # COMPANY MODEL
-# =========================
+
 class Company(UserMixin, db.Model):
     __tablename__ = "companies"
 
@@ -53,9 +53,9 @@ class Company(UserMixin, db.Model):
     drives = db.relationship("PlacementDrive", backref="company", cascade="all, delete-orphan")
 
 
-# =========================
+
 # PLACEMENT DRIVE MODEL
-# =========================
+
 class PlacementDrive(db.Model):
     __tablename__ = "placement_drives"
 
@@ -71,9 +71,9 @@ class PlacementDrive(db.Model):
     applications = db.relationship("Application", backref="drive", cascade="all, delete-orphan")
 
 
-# =========================
+
 # APPLICATION MODEL
-# =========================
+
 class Application(db.Model):
     __tablename__ = "applications"
 
@@ -82,3 +82,7 @@ class Application(db.Model):
     drive_id = db.Column(db.Integer, db.ForeignKey("placement_drives.id"), nullable=False)
     application_date = db.Column(db.DateTime, default=datetime.utcnow)
     status = db.Column(db.String(50), default="Applied")
+
+
+
+

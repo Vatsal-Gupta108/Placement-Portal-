@@ -4,18 +4,18 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
-# ----------------------------
+
 # CONFIGURATION
-# ----------------------------
+
 app.config["SECRET_KEY"] = "supersecretkey"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///placement.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 
-# ----------------------------
+
 # CREATE DATABASE TABLES
-# ----------------------------
+
 with app.app_context():
     db.create_all()
 
@@ -30,18 +30,18 @@ with app.app_context():
         print("Default Admin Created")
 
 
-# ==============================
+
 # HOME ROUTE
-# ==============================
+
 @app.route("/")
 @app.route("/home")
 def home():
     return render_template("home.html")
 
 
-# ==============================
+
 # STUDENT REGISTER
-# ==============================
+
 @app.route("/student/register", methods=["GET", "POST"])
 def student_register():
     if request.method == "GET":
@@ -70,9 +70,9 @@ def student_register():
     return redirect(url_for("student_login"))
 
 
-# ==============================
+
 # STUDENT LOGIN
-# ==============================
+
 @app.route("/student/login", methods=["GET", "POST"])
 def student_login():
     if request.method == "GET":
@@ -98,9 +98,9 @@ def student_login():
     return redirect(url_for("student_dashboard"))
 
 
-# ==============================
+
 # STUDENT DASHBOARD
-# ==============================
+
 @app.route("/student/dashboard")
 def student_dashboard():
     if session.get("role") != "student":
@@ -112,9 +112,9 @@ def student_dashboard():
     return render_template("student_dashboard.html", drives=drives)
 
 
-# ==============================
+
 # COMPANY REGISTER
-# ==============================
+
 @app.route("/company/register", methods=["GET", "POST"])
 def company_register():
     if request.method == "GET":
@@ -143,9 +143,9 @@ def company_register():
     return redirect(url_for("company_login"))
 
 
-# ==============================
+
 # COMPANY LOGIN
-# ==============================
+
 @app.route("/company/login", methods=["GET", "POST"])
 def company_login():
     if request.method == "GET":
@@ -175,9 +175,9 @@ def company_login():
     return redirect(url_for("company_dashboard"))
 
 
-# ==============================
+
 # COMPANY DASHBOARD
-# ==============================
+
 @app.route("/company/dashboard")
 def company_dashboard():
     if session.get("role") != "company":
@@ -190,9 +190,9 @@ def company_dashboard():
     return render_template("company_dashboard.html", drives=drives)
 
 
-# ==============================
+
 # ADMIN LOGIN
-# ==============================
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "GET":
@@ -218,9 +218,9 @@ def admin_login():
     return redirect(url_for("admin_dashboard"))
 
 
-# ==============================
+
 # ADMIN DASHBOARD
-# ==============================
+
 @app.route("/admin/dashboard")
 def admin_dashboard():
     if session.get("role") != "admin":
@@ -241,9 +241,9 @@ def admin_dashboard():
     )
 
 
-# ==============================
+
 # LOGOUT
-# ==============================
+
 @app.route("/logout")
 def logout():
     session.clear()
@@ -251,8 +251,8 @@ def logout():
     return redirect(url_for("home"))
 
 
-# ----------------------------
+
 # RUN APP
-# ----------------------------
+
 if __name__ == "__main__":
     app.run(debug=True)

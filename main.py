@@ -7,9 +7,9 @@ import os
 
 app = Flask(__name__)
 
-# ----------------------------
+
 # CONFIGURATION
-# ----------------------------
+
 app.config["SECRET_KEY"] = "supersecretkey"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///placement.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -20,9 +20,9 @@ os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 db.init_app(app)
 
-# ----------------------------
+
 # CREATE DATABASE TABLES + DEFAULT ADMIN
-# ----------------------------
+
 with app.app_context():
     db.create_all()
 
@@ -35,9 +35,9 @@ with app.app_context():
         db.session.commit()
         print("Default Admin Created")
 
-# ==============================
+
 # BROWSER CACHING PREVENTION
-# ==============================
+
 @app.after_request
 def add_header(response):
     """
@@ -51,9 +51,9 @@ def add_header(response):
     return response
 
 
-# ==============================
+
 # HOME ROUTE
-# ==============================
+
 @app.route("/")
 @app.route("/home")
 def home():
@@ -65,9 +65,9 @@ def portal():
     return render_template("portal.html")
 
 
-# ==============================
+
 # STUDENT REGISTER
-# ==============================
+
 @app.route("/student/register", methods=["GET", "POST"])
 def student_register():
 
@@ -98,9 +98,9 @@ def student_register():
     return render_template("student_register.html")
 
 
-# ==============================
+
 # STUDENT LOGIN (ADMIN ALSO HERE)
-# ==============================
+
 @app.route("/student/login", methods=["GET", "POST"])
 def student_login():
 
@@ -141,9 +141,9 @@ def student_login():
     return render_template("student_login.html")
 
 
-# ==============================
+
 # STUDENT DASHBOARD
-# ==============================
+
 @app.route("/student/dashboard")
 def student_dashboard():
     if session.get("role") != "student":
@@ -160,9 +160,8 @@ def student_dashboard():
 
     return render_template("student_dashboard.html", drives=drives)
 
-# ==============================
 # STUDENT PROFILE
-# ==============================
+
 @app.route("/student/profile", methods=["GET", "POST"])
 def student_profile():
     if session.get("role") != "student":
@@ -202,9 +201,7 @@ def student_profile():
     return render_template("student_profile.html", student=student)
 
 
-# ==============================
 # COMPANY REGISTER
-# ==============================
 @app.route("/company/register", methods=["GET", "POST"])
 def company_register():
 
@@ -235,9 +232,7 @@ def company_register():
     return render_template("company_register.html")
 
 
-# ==============================
 # COMPANY LOGIN
-# ==============================
 @app.route("/company/login", methods=["GET", "POST"])
 def company_login():
 
@@ -274,9 +269,7 @@ def company_login():
     return render_template("company_login.html")
 
 
-# ==============================
 # COMPANY DASHBOARD
-# ==============================
 @app.route("/company/dashboard")
 def company_dashboard():
 
@@ -289,9 +282,7 @@ def company_dashboard():
 
     return render_template("company_dashboard.html", drives=drives)
 
-# ==============================
 # COMPANY PROFILE
-# ==============================
 @app.route("/company/profile", methods=["GET", "POST"])
 def company_profile():
     if session.get("role") != "company":
@@ -315,9 +306,7 @@ def company_profile():
     return render_template("company_profile.html", company=company)
 
 
-# ==============================
 # CREATE DRIVE
-# ==============================
 @app.route("/company/create_drive", methods=["GET", "POST"])
 def create_drive():
     if session.get("role") != "company":
@@ -353,9 +342,7 @@ def create_drive():
     return render_template("create_drive.html")
 
 
-# ==============================
 # EDIT DRIVE
-# ==============================
 @app.route("/company/drive/<int:drive_id>/edit", methods=["GET", "POST"])
 def edit_drive(drive_id):
     if session.get("role") != "company":
@@ -388,9 +375,7 @@ def edit_drive(drive_id):
 
     return render_template("company_edit_drive.html", drive=drive)
 
-# ==============================
 # CLOSE DRIVE
-# ==============================
 @app.route("/company/drive/<int:drive_id>/close", methods=["POST"])
 def close_drive(drive_id):
     if session.get("role") != "company":
@@ -408,9 +393,9 @@ def close_drive(drive_id):
     flash("Drive closed successfully. No new applications will be accepted.")
     return redirect(url_for("company_dashboard"))
 
-# ==============================
+
 # REOPEN DRIVE
-# ==============================
+
 @app.route("/company/drive/<int:drive_id>/reopen", methods=["POST"])
 def reopen_drive(drive_id):
     if session.get("role") != "company":
@@ -428,9 +413,9 @@ def reopen_drive(drive_id):
     flash("Drive reopened successfully. Students can now apply again.")
     return redirect(url_for("company_dashboard"))
 
-# ==============================
+
 # VIEW DRIVE APPLICATIONS
-# ==============================
+
 @app.route("/company/drive/<int:drive_id>/applications")
 def company_drive_applications(drive_id):
     if session.get("role") != "company":
@@ -446,9 +431,9 @@ def company_drive_applications(drive_id):
     
     return render_template("company_drive_applications.html", drive=drive, applications=applications)
 
-# ==============================
+
 # UPDATE APPLICATION STATUS
-# ==============================
+
 @app.route("/company/application/<int:app_id>/update_status", methods=["POST"])
 def update_application_status(app_id):
     if session.get("role") != "company":
@@ -472,9 +457,9 @@ def update_application_status(app_id):
     return redirect(url_for("company_drive_applications", drive_id=application.drive_id))
 
 
-# ==============================
+
 # ADMIN DASHBOARD
-# ==============================
+
 @app.route("/admin/dashboard")
 def admin_dashboard():
 
@@ -500,9 +485,9 @@ def admin_dashboard():
     )
 
 
-# ==============================
+
 # ADMIN STUDENTS
-# ==============================
+
 @app.route("/admin/students")
 def admin_students():
     if session.get("role") != "admin":
@@ -578,9 +563,9 @@ def blacklist_student(student_id):
     return redirect(url_for("admin_students"))
 
 
-# ==============================
+
 # ADMIN COMPANIES
-# ==============================
+
 @app.route("/admin/companies")
 def admin_companies():
     if session.get("role") != "admin":
@@ -645,9 +630,9 @@ def blacklist_company(company_id):
     return redirect(url_for("admin_companies"))
 
 
-# ==============================
+
 # APPROVE COMPANY
-# ==============================
+
 @app.route("/admin/approve_company/<int:company_id>", methods=["POST"])
 def approve_company(company_id):
     if session.get("role") != "admin":
@@ -661,9 +646,9 @@ def approve_company(company_id):
     return redirect(url_for("admin_companies"))
 
 
-# ==============================
+
 # REJECT COMPANY
-# ==============================
+
 @app.route("/admin/reject_company/<int:company_id>", methods=["POST"])
 def reject_company(company_id):
     if session.get("role") != "admin":
@@ -677,9 +662,9 @@ def reject_company(company_id):
     return redirect(url_for("admin_companies"))
 
 
-# ==============================
+
 # ADMIN DRIVES
-# ==============================
+
 @app.route("/admin/drives")
 def admin_drives():
     if session.get("role") != "admin":
@@ -698,9 +683,9 @@ def admin_drives():
     return render_template("admin_drives.html", drives=drives)
 
 
-# ==============================
+
 # APPROVE DRIVE
-# ==============================
+
 @app.route("/admin/approve_drive/<int:drive_id>", methods=["POST", "GET"])
 def approve_drive(drive_id):
     if session.get("role") != "admin":
@@ -715,9 +700,9 @@ def approve_drive(drive_id):
     return redirect(url_for("admin_drives"))
 
 
-# ==============================
+
 # REJECT DRIVE
-# ==============================
+
 @app.route("/admin/reject_drive/<int:drive_id>", methods=["POST", "GET"])
 def reject_drive(drive_id):
     if session.get("role") != "admin":
@@ -731,9 +716,9 @@ def reject_drive(drive_id):
 
     return redirect(url_for("admin_drives"))
 
-# ==============================
+
 # ADMIN EDIT DRIVE
-# ==============================
+
 @app.route("/admin/drive/<int:drive_id>/edit", methods=["GET", "POST"])
 def admin_edit_drive(drive_id):
     if session.get("role") != "admin":
@@ -757,9 +742,9 @@ def admin_edit_drive(drive_id):
 
     return render_template("admin_edit_drive.html", drive=drive)
 
-# ==============================
+
 # ADMIN DELETE DRIVE
-# ==============================
+
 @app.route("/admin/drive/<int:drive_id>/delete", methods=["POST"])
 def admin_delete_drive(drive_id):
     if session.get("role") != "admin":
@@ -775,9 +760,9 @@ def admin_delete_drive(drive_id):
     
     flash("Placement drive and all related applications deleted successfully.")
     return redirect(url_for("admin_drives"))
-# ==============================
+
 # APPLY DRIVE
-# ==============================
+
 @app.route("/apply/<int:drive_id>")
 def apply_drive(drive_id):
 
@@ -810,9 +795,9 @@ def apply_drive(drive_id):
 
 
 
-# ==============================
+
 # STUDENT APPLICATION
-# ==============================
+
 @app.route("/student/applications")
 def student_applications():
 
@@ -829,9 +814,9 @@ def student_applications():
     )
 
 
-# ==============================
+
 # ADMIN APPLICATIONS
-# ==============================
+
 @app.route("/admin/applications")
 def admin_applications():
     if session.get("role") != "admin":
@@ -847,9 +832,9 @@ def admin_applications():
 
     return render_template("admin_applications.html", applications=applications)
 
-# ==============================
+
 # LOGOUT
-# ==============================
+
 @app.route("/logout")
 def logout():
 
